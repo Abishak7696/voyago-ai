@@ -2,8 +2,8 @@
 export const config = { maxDuration: 60 };
 
 const MODELS = [
-  process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
-  "llama-3.1-8b-instant",
+  process.env.GROQ_MODEL || "openai/gpt-oss-20b",
+  "openai/gpt-oss-120b",
 ];
 
 export default async function handler(req, res) {
@@ -29,7 +29,8 @@ Exactly 4 stops per day, one real local restaurant per day, different places eve
           messages: [{ role: "user", content: prompt }],
           response_format: { type: "json_object" },
           temperature: 0.7,
-          max_tokens: 3500,
+          reasoning_effort: "low",
+          max_completion_tokens: 6000,
         }),
         signal: AbortSignal.timeout(20000),
       });
